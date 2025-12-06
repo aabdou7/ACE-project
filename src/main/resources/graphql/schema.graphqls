@@ -1,0 +1,62 @@
+type Query {
+    order(id: ID!): Order
+    orders: [Order!]!
+    ordersByClient(clientId: ID!): [Order!]!
+    client(id: ID!): Client
+    clients: [Client!]!
+    product(id: ID!): Product
+    products: [Product!]!
+    clientTotal(clientId: ID!): Float!
+}
+
+type Mutation {
+    createOrder(clientId: ID!, items: [OrderItemInput!]!): Order!
+    updateOrderStatus(orderId: ID!, status: String!): Order!
+}
+
+type Order {
+    id: ID!
+    client: Client!
+    items: [OrderItem!]!
+    total: Float!
+    status: String!
+    dateCreation: String!
+    dateModification: String
+}
+
+type OrderItem {
+    id: ID!
+    product: Product!
+    quantity: Int!
+    prixUnitaire: Float!
+    sousTotal: Float!
+}
+
+input OrderItemInput {
+    productId: ID!
+    quantity: Int!
+}
+
+type Client {
+    id: ID!
+    nom: String!
+    email: String!
+    telephone: String
+    adresse: String
+    commandes: [Order!]!
+}
+
+type Product {
+    id: ID!
+    nom: String!
+    description: String
+    prix: Float!
+    stock: Int!
+    categorie: String
+}
+
+
+
+
+
+
